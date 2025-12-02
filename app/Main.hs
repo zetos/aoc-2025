@@ -4,4 +4,5 @@ import qualified Solutions
 
 main :: IO ()
 main = do
-  Solutions.runSolution1 "./data/day1/input.txt"
+  -- Solutions.runSolution1 "./data/day1/input.txt" -- 6228
+  Solutions.runSolution1 "./data/day1/example.txt"
