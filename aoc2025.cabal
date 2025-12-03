@@ -42,6 +42,7 @@ library
   exposed-modules:
     Solutions
     Solutions.Day01
+    Solutions.Day02
 
   -- Modules included in this library but not exported.
   -- other-modules:
