@@ -26,7 +26,6 @@ parseSequences = parseRangeTuple . parsedRange . parsedEntry
     mappedRange = map read
 
 --- part 1
-
 invalidIdsSum :: [(String, String)] -> Int
 invalidIdsSum x = sum $ map read invalidIds
   where
@@ -42,10 +41,29 @@ getInvalidIds ids = [ x | x <- ids, length x `mod` 2 == 0, aux (splitAt (length 
   where
     aux (a, b) = a == b
 
+-- part 2
+invalidIdsSum' :: [(String, String)] -> Int
+invalidIdsSum' x = sum $ map read invalidIds
+  where
+    listOfIdRanges = map getRangeOfIds x
+    listOfRangesOfInvalidIds = map getInvalidIds' listOfIdRanges
+    invalidIds = concat listOfRangesOfInvalidIds
+
+isRepeatingPattern :: String -> Bool
+isRepeatingPattern s =
+  let doubled = s ++ s
+      trimmed = drop 1 (init doubled)
+  in s `isInfixOf` trimmed && length s > 1
+
+getInvalidIds' :: [String] -> [String]
+getInvalidIds' ids = [x | x <- ids, isRepeatingPattern x]
+---
 
 runSolution :: FilePath -> IO ()
 runSolution path = do
   content <- readFile path
   let parsedSequence = parseSequences content
       part1 = invalidIdsSum parsedSequence
+      part2 = invalidIdsSum' parsedSequence
   print part1
+  print part2
